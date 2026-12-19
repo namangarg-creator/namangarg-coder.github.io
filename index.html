@@ -1,18 +1,42 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Games</title><link rel="stylesheet" href="style.css"></head><body><div class="wrap">
-<h1 id="dev">Games</h1><p class="muted">Free, fun puzzle games for Android.</p><div id="apps"></div>
-
-<footer class="muted">
-  <a href="index.html">Home</a> |
-  <a href="about.html">About Us</a> |
-  <a href="privacy.html">Privacy Policy</a> |
-  <a href="contact.html">Contact Us</a> |
-  <a href="terms.html">Terms & Conditions</a>
-  <p>Contact: <span id="mail"></span></p>
-</footer>
-</div>
-<script>
-fetch('site.json').then(r=>r.json()).then(s=>{document.getElementById('dev').textContent=s.developerName+' Games';document.title=s.developerName+' Games';
-document.getElementById('mail').textContent=s.email;document.getElementById('apps').innerHTML=s.apps.map(a=>`<div class="card"><h2>${a.name}</h2>`+
-(a.playUrl?`<a class="btn" href="${a.playUrl}">Get it on Google Play</a>`:`<p class="muted">Coming soon on Google Play</p>`)+`</div>`).join('')});
-</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d1c">
+<meta name="description" content="Play PuzzleVerse Color Sort online by NovaArc Studio.">
+<title>PuzzleVerse — Play Online</title>
+<link rel="stylesheet" href="style.css">
+<style>
+:root{--bg:#090d1c;--panel:#151e39;--muted:#aab5d1;--violet:#8b7cff;--cyan:#58dbe8}
+body{background:radial-gradient(ellipse at 78% -10%,#30366d 0,transparent 42%),var(--bg);color:#f6f7ff}
+.wrap{max-width:1120px;padding:24px 22px 46px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:8px 0 22px;border-bottom:1px solid #ffffff1c}
+.brand{font-size:1.12rem;font-weight:900;letter-spacing:.08em;color:white;text-decoration:none}
+nav{display:flex;gap:20px;flex-wrap:wrap}nav a,.footer a{color:#c7c9ff;text-decoration:none}nav a:hover,.footer a:hover{color:white}
+.hero{padding:70px 0 52px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+.tag{display:inline-block;border:1px solid #8b7cff77;background:#8b7cff20;color:#d0caff;padding:5px 12px;border-radius:99px;font-size:.78rem;font-weight:800}
+h1{font-size:clamp(2.6rem,6vw,4.8rem);line-height:1.04;letter-spacing:-.045em;margin:18px 0}
+.grad{background:linear-gradient(100deg,#b5aaff,#58dbe8);color:transparent;background-clip:text}
+.lead{color:var(--muted);font-size:1.08rem;max-width:590px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.btn{border-radius:13px;box-shadow:none;padding:13px 20px;background:linear-gradient(100deg,#7868f6,#4eafdc);color:white!important}
+.btn.secondary{background:#ffffff0d;border:1px solid #ffffff26;color:#fff!important}
+.art{min-height:250px;border:1px solid #ffffff20;border-radius:25px;background:linear-gradient(145deg,#202b51,#111831);display:grid;place-items:center;overflow:hidden}
+.tubes{display:flex;gap:14px;align-items:end;transform:rotate(-5deg)}.tube{height:130px;width:42px;border:3px solid #dce5ff99;border-top:0;border-radius:0 0 16px 16px;overflow:hidden;display:flex;flex-direction:column-reverse;box-shadow:0 12px 22px #0005}.tube span{height:25%}.tube:nth-child(1) span:nth-child(1){background:#f26d9b}.tube:nth-child(1) span:nth-child(2){background:#f5c65e}.tube:nth-child(1) span:nth-child(3){background:#7c83f7}.tube:nth-child(1) span:nth-child(4){background:#52d7c5}.tube:nth-child(2) span:nth-child(1){background:#7c83f7}.tube:nth-child(2) span:nth-child(2){background:#52d7c5}.tube:nth-child(2) span:nth-child(3){background:#f26d9b}.tube:nth-child(2) span:nth-child(4){background:#f5c65e}.tube:nth-child(3) span:nth-child(1){background:#f5c65e}.tube:nth-child(3) span:nth-child(2){background:#52d7c5}.tube:nth-child(3) span:nth-child(3){background:#7c83f7}.tube:nth-child(3) span:nth-child(4){background:#f26d9b}.tube.empty{height:130px}
+section{padding:38px 0}.section-head{text-align:center;margin:0 auto 22px;max-width:650px}h2{font-size:clamp(1.8rem,4vw,2.5rem);margin:0 0 8px}.muted{color:var(--muted)}
+.gamebox{background:#111831;border:1px solid #ffffff22;border-radius:20px;padding:12px;box-shadow:0 22px 60px #0006}.gamebar{display:flex;justify-content:space-between;align-items:center;padding:6px 8px 12px;color:#c6cbe1;font-size:.9rem}.gameframe{width:100%;height:min(78vh,760px);min-height:540px;border:0;border-radius:12px;background:#fff;display:block}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.feature{background:linear-gradient(145deg,#1b2646,#111831);border:1px solid #ffffff18;border-radius:17px;padding:20px}.feature h3{margin:6px 0}.feature p{color:var(--muted);margin:0;font-size:.94rem}
+.footer{border-top:1px solid #ffffff1c;padding-top:22px;margin-top:35px;color:var(--muted);font-size:.9rem}.footerlinks{display:flex;gap:15px;flex-wrap:wrap}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:48px 0 32px}.grid{grid-template-columns:1fr}.gameframe{height:72vh;min-height:500px}nav{gap:12px;font-size:.88rem}}
+</style>
+</head>
+<body><div class="wrap">
+<header><a class="brand" href="#home">PUZZLEVERSE</a><nav><a href="#play">Play</a><a href="#how">How to Play</a><a href="#about">About</a></nav></header>
+<main id="home">
+<div class="hero"><div><span class="tag">🧩 BRAIN · FOCUS · FUN</span><h1>Take a break.<br><span class="grad">Challenge your mind.</span></h1><p class="lead">Welcome to PuzzleVerse by NovaArc Studio. Sort the colors, plan your moves and enjoy the puzzle right here in your browser.</p><div class="actions"><a class="btn" href="#play">▶ Play Online</a><a class="btn secondary" href="#how">How to Play</a></div></div>
+<div class="art" aria-label="Color sorting puzzle illustration"><div class="tubes"><div class="tube"><span></span><span></span><span></span><span></span></div><div class="tube"><span></span><span></span><span></span><span></span></div><div class="tube"><span></span><span></span><span></span><span></span></div><div class="tube empty"></div></div></div></div>
+<section id="play"><div class="section-head"><h2>Play PuzzleVerse</h2><p class="muted">Your existing game opens below. Rotate your phone for a larger play area if needed.</p></div><div class="gamebox"><div class="gamebar"><strong>COLOR SORT</strong><span>Play in browser</span></div><iframe class="gameframe" src="https://novaarcstudio.netlify.app/" title="PuzzleVerse Color Sort game" loading="lazy" allow="fullscreen; autoplay"></iframe></div></section>
+<section id="how"><div class="section-head"><h2>How to Play</h2><p class="muted">A simple guide to get started.</p></div><div class="grid"><article class="feature"><h3>1. Select a tube</h3><p>Tap a tube to select the color you want to move.</p></article><article class="feature"><h3>2. Move the color</h3><p>Choose another tube as the destination, following the game's move rules.</p></article><article class="feature"><h3>3. Sort the colors</h3><p>Keep organizing until each tube contains a single color.</p></article></div></section>
+<section id="about"><div class="section-head"><h2>About PuzzleVerse</h2><p class="muted">PuzzleVerse is a casual puzzle experience from NovaArc Studio, made for quick play sessions on mobile and desktop browsers.</p></div><div class="grid"><article class="feature"><h3>🧠 Think it through</h3><p>Plan your moves and solve each color arrangement.</p></article><article class="feature"><h3>📱 Mobile friendly</h3><p>Enjoy the game on a supported phone, tablet or computer.</p></article><article class="feature"><h3>✨ Easy to start</h3><p>Open the play section and start your puzzle session.</p></article></div></section>
+</main>
+<footer class="footer"><div class="footerlinks"><a href="index.html">Home</a><a href="about.html">About Us</a><a href="privacy.html">Privacy Policy</a><a href="contact.html">Contact Us</a><a href="terms.html">Terms &amp; Conditions</a></div><p>Contact: <a href="mailto:novaarcstudio12@gmail.com">novaarcstudio12@gmail.com</a></p><p>© <span id="year"></span> NovaArc Studio · PuzzleVerse</p></footer>
+</div><script>document.getElementById('year').textContent=new Date().getFullYear()</script></body></html>
